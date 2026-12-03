@@ -482,6 +482,7 @@ html.menu-open,html.menu-open body{overflow:hidden}
 @media (max-width:640px){.stats{gap:24px 16px}.stat span:not(.stars){font-size:.86rem;white-space:nowrap}}
 .stat span.gl{display:flex;align-items:center;gap:.5em}
 .gico{width:1.25em;height:1.25em;flex:none;display:block}
+@media (max-width:760px){.hero{padding-bottom:40px}.wa-float{transition:opacity .4s,transform .4s var(--ease)}html:not(.past) .wa-float{opacity:0;pointer-events:none;transform:translateY(18px)}}
 </style>
 </head>
 <body>
@@ -969,7 +970,7 @@ function rectFor(img,W,H,hf,z,t){
   if(z&&z.still){
     /* 911 im Lichttunnel: im Hero leicht herangezoomt und etwas nach oben gerueckt, danach ruhiges Heran- und Zurueckfahren */
     var kb=(t>.3&&!reduce)?1+.07*Math.sin(Math.PI*(t-.3)/.7):1,ss=sc*kb*(1+.08*hf),ww=iw*ss,hh=ih*ss,yy=(H-hh)/2;
-    if(hf>0)yy=yy*(1-hf)+(H*.44-hh*.5)*hf;
+    if(hf>0)yy=yy*(1-hf)+(H*.33-hh*.5)*hf;
     return [(W-ww)/2,yy,ww,hh];
   }
   if(hf>0){var sa=W/iw*1.05,s=sc+(sa-sc)*hf,w=iw*s,h=ih*s;return [(W-w)/2,(H-h)/2*(1-hf)+(H*.37-h*.52)*hf,w,h]}
@@ -1119,6 +1120,7 @@ function frame(now){
   var y=window.scrollY,vh=G.vh,stuck=y>30,gb=y>vh*1.2;
   progress.style.transform='scaleX('+(G.max>0?y/G.max:0)+')';
   if(stuck!==ui.stuck){ui.stuck=stuck;header.classList.toggle('stuck',stuck)}
+  var pw=y>vh*.3;if(pw!==ui.pw){ui.pw=pw;root.classList.toggle('past',pw)}
   if(!root.classList.contains('menu-open')){
     if(y>lastY&&y>140)header.classList.add('hide');else if(y<lastY-2)header.classList.remove('hide');
   }
